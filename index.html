@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lixiod Convert</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Lixiod Convert<span class="sep"></div>
+  </div>
+
+  <main>
+    <div class="card" id="card">
+
+      <div class="step" id="stepUpload">
+        <div class="dock" id="dock">
+          <input type="file" id="fileInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2F5DE8" stroke-width="1.6">
+            <path d="M12 3v12M12 3l-4 4M12 3l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="big">Dépose un fichier ou clique pour l'importer</div>
+          <div class="small">images, documents, tableurs, PDF, audio, vidéo</div>
+        </div>
+      </div>
+
+      <div class="step hidden" id="stepChoose">
+        <div class="fileinfo">
+          <span class="dot"></span>
+          <div>
+            <div class="name" id="fName">—</div>
+            <div class="size" id="fMeta">—</div>
+          </div>
+          <button class="x" id="clearBtn" title="retirer">×</button>
+        </div>
+        <div class="label">Convertir vers</div>
+        <div class="formats" id="formats"></div>
+        <button class="btn btn-primary" id="convertBtn" disabled>Convertir</button>
+      </div>
+
+      <div class="step hidden" id="stepProgress">
+        <div class="proglabel" id="progText">Conversion en cours…</div>
+        <div class="progtrack"><div class="progbar" id="progBar"></div></div>
+        <div class="progpct" id="progPct">0%</div>
+      </div>
+
+      <div class="step hidden" id="stepDone">
+        <div class="done-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D5A" stroke-width="2.2">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="done-title">Conversion terminée</div>
+        <div class="done-sub" id="rName">—</div>
+        <button class="btn btn-ok" id="dlBtn">Télécharger</button>
+        <button class="btn-text" id="againBtn">Convertir un autre fichier</button>
+      </div>
+
+      <div class="error hidden" id="errBox"></div>
+
+    </div>
+  </main>
+
+  <div class="footer">
+    © 2026 Lixiod Technologies | Non Lucratif -
+    <a href="https://lixiod.fr.eu.org/cgu" target="_blank" rel="noopener">CGU</a> ·
+    <a href="https://lixiod.fr.eu.org/privacy" target="_blank" rel="noopener">Politique de confidentialité</a> ·
+    <a href="https://lixiod.fr.eu.org/legal" target="_blank" rel="noopener">Mentions légales</a>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
